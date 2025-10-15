@@ -1,0 +1,8 @@
+name: ฝึกสระพื้นฐาน
+slug: beginner-vowel-drill-th
+language: th
+difficulty: beginner
+target_wpm: 28
+---
+สวา สเว สวิ สวึ สวื สวุ สวู
+

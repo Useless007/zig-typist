@@ -45,9 +45,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Verify `zig fmt src tests` passes and add formatting check to CI
+- [ ] T002 Document bilingual requirements and glossary in `assets/README.md`
+- [ ] T003 [P] Establish `$XDG_DATA_HOME` stats directory handling in development notes
 
 ---
 
@@ -59,12 +59,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Implement lesson loader in `src/typist/lessons.zig` consuming deterministic assets
+- [ ] T005 [P] Implement stats store in `src/typist/stats.zig` with JSONL writer + reset guard
+- [ ] T006 [P] Add bilingual language enum + helpers in `src/typist/mod.zig`
+- [ ] T007 Wire baseline TUI command loop in `src/main.zig` covering `list`, `lang`, `start`, `quit`
+- [ ] T008 Configure integration test harness in `tests/main.zig` to execute sample Thai + English lessons
+- [ ] T009 Add UTF-8 validation for Thai assets in `tests/util.zig`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -72,25 +72,25 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
 
-**Goal**: [Brief description of what this story delivers]
+**Goal**: [Brief description of what this story delivers, focusing on either Thai or English baseline flow]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own — e.g., run `zig build run`, complete `lang en` lesson #1, verify stats file entry]
 
 ### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
 
 **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Add roster contract test in `tests/main.zig` (bilingual assertions)
+- [ ] T011 [P] [US1] Add focused lesson flow test in `tests/integration/us1_<name>.zig`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Flesh out lesson metadata + text in `assets/lessons/en/<name>.txt`
+- [ ] T013 [US1] Implement roster rendering for active language in `src/main.zig`
+- [ ] T014 [US1] Persist completion stats via `typist.stats` with accuracy + chars/min calculations
+- [ ] T015 [US1] Add integration test for baseline language in `tests/main.zig`
+- [ ] T016 [US1] Document user instructions in `README` or story-specific quickstart
+- [ ] T017 [US1] Validate command feedback strings in `src/typist/tui.zig`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -98,21 +98,21 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase 4: User Story 2 - [Title] (Priority: P2)
 
-**Goal**: [Brief description of what this story delivers]
+**Goal**: [Brief description of what this story delivers, typically the second language or advanced stat view]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own — e.g., switch to Thai lessons, complete session, confirm stats append + CLI messaging]
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Extend roster assertions in `tests/main.zig` for alternate language
+- [ ] T019 [P] [US2] Integration test for Thai journey in `tests/integration/us2_<name>.zig`
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Author Thai lesson assets in `assets/lessons/th/`
+- [ ] T021 [US2] Extend roster + difficulty labeling for alternate language
+- [ ] T022 [US2] Guarantee stats persistence tags language correctly
+- [ ] T023 [US2] Extend tests to cover alternate language path + UTF-8 assertions
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -120,20 +120,20 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase 5: User Story 3 - [Title] (Priority: P3)
 
-**Goal**: [Brief description of what this story delivers]
+**Goal**: [Brief description of what this story delivers — e.g., analytics view, reset flow, or lesson difficulty grouping]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own — e.g., run new command and inspect stats/log output]
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Regression test for new command in `tests/main.zig`
+- [ ] T025 [P] [US3] Integration test for advanced journey in `tests/integration/us3_<name>.zig`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Implement advanced feature module in `src/typist/`
+- [ ] T027 [US3] Update CLI command set in `src/main.zig`
+- [ ] T028 [US3] Expand integration tests + add regression case for stats schema
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -196,12 +196,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+zig test tests/main.zig --test-filter US1
+zig test tests/integration/us1_<name>.zig
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch related implementation in parallel:
+Task: "Implement roster rendering in src/main.zig"
+Task: "Persist stats in src/typist/stats.zig"
 ```
 
 ---
@@ -241,10 +241,8 @@ With multiple developers:
 
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
+- Each user story should be independently completable and testable, covering both Thai and English where applicable
 - Verify tests fail before implementing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
-
-
