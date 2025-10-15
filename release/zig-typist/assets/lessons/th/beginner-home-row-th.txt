@@ -1,0 +1,7 @@
+name: แถวหลักระดับเริ่มต้น
+slug: beginner-home-row-th
+language: th
+difficulty: beginner
+target_wpm: 30
+---
+ฟหกด ่าสว ฟหกด ่าสว ฟหกด ่าสว

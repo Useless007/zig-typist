@@ -1,0 +1,8 @@
+name: Beginner Home Row
+slug: beginner-home-row-en
+language: en
+difficulty: beginner
+target_wpm: 32
+---
+asdf jkl; asdf jkl; asdf jkl; asdf jkl;
+
